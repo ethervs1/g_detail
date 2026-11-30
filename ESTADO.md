@@ -1,7 +1,7 @@
 # Estado del proyecto: sitio web SR Detailing Garage
 
 **Última actualización:** 2 de noviembre de 2026
-**Sitio publicado:** https://ethervs1.github.io/g_detail/
+**Sitio publicado:** https://srdetailing.cl/
 **Repositorio:** https://github.com/ethervs1/g_detail (público)
 
 ## Resumen
@@ -57,7 +57,8 @@ Primera versión del sitio **publicada y funcionando**. Es una landing de una so
 ### Mejoras posibles
 
 - [ ] **Reseñas destacadas:** copiar 3 a 6 reseñas reales de Google al sitio. En `index.html` hay una plantilla comentada en la sección de reseñas.
-- [ ] **Dominio propio** (por ejemplo `srdetailing.cl`, en NIC Chile). Al conectarlo hay que actualizar en `index.html` las URLs de `og:url`, `og:image` y del bloque JSON-LD, que hoy apuntan a `ethervs1.github.io/g_detail/`.
+- [x] **Dominio propio** `srdetailing.cl` conectado (CNAME + HTTPS), con canonical, og:* y JSON-LD actualizados, más `robots.txt` y `sitemap.xml`.
+- [ ] **Google Search Console:** verificar el dominio (registro TXT en el DNS) y enviar `https://srdetailing.cl/sitemap.xml`.
 - [ ] **Analítica de visitas** (GoatCounter, Cloudflare Web Analytics o GA4).
 - [ ] **Fotos de antes y después:** son las que más venden un servicio de detailing.
 
