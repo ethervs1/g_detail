@@ -1,0 +1,71 @@
+Sí, totalmente. De hecho, una landing page estática en **GitHub Pages** con dominio propio y HTTPS parte con ventaja: carga rapidísimo y los rastreadores de Google leen el HTML puro sin problemas.
+
+Como no usas un gestor como WordPress, solo tienes que agregar unos pocos archivos y etiquetas directamente en tu repositorio.
+
+## 1. Agrega las etiquetas SEO en tu `index.html`
+
+Asegúrate de tener definido el idioma en la etiqueta `<html>` y añade estas etiquetas dentro de tu `<head>` (reemplazando con tus datos):
+
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Título y descripción que salen en Google -->
+  <title>Nombre de tu Marca | Qué haces en pocas palabras</title>
+  <meta name="description" content="Resumen claro de tu servicio o producto en máximo 155 caracteres con tu palabra clave principal.">
+  
+  <!-- URL oficial para evitar contenido duplicado -->
+  <link rel="canonical" href="https://tudominio.com/">
+
+  <!-- Open Graph (para que se vea bien al compartir en WhatsApp, LinkedIn, etc.) -->
+  <meta property="og:title" content="Nombre de tu Marca | Qué haces">
+  <meta property="og:description" content="Resumen atractivo para redes sociales.">
+  <meta property="og:image" content="https://tudominio.com/img/preview.jpg">
+  <meta property="og:url" content="https://tudominio.com/">
+  <meta property="og:type" content="website">
+</head>
+
+```
+
+## 2. Crea `robots.txt` y `sitemap.xml` en la raíz de tu repo
+
+Sube estos dos archivos en la misma carpeta donde está tu `index.html`:
+
+**`robots.txt`** (le dice a Google que puede rastrear todo y dónde está el mapa del sitio):
+
+```text
+User-agent: *
+Allow: /
+
+Sitemap: https://tudominio.com/sitemap.xml
+
+```
+
+**`sitemap.xml`** (para una landing page de una sola página, basta con esto):
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://tudominio.com/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <priority>1.0</priority>
+  </url>
+</urlset>
+
+```
+
+## 3. Revisa tu HTML, imágenes y JavaScript
+
+* **Contenido en HTML puro:** Evita inyectar los textos principales con JavaScript. Aunque Google puede ejecutar JS, el texto escrito directo en el HTML se indexa más rápido y sin errores.
+* **Jerarquía de títulos:** Usa un solo `<h1>` para el título principal de la landing y `<h2>` / `<h3>` para las secciones.
+* **Imágenes optimizadas:** Usa formato `.webp` para que pesen poco y agrega siempre el atributo `alt="descripción de la imagen"`.
+
+## 4. Verifica tu dominio en Google Search Console
+
+1. Entra a **Google Search Console** y agrega tu dominio.
+2. Para verificar que eres el dueño, puedes elegir el método de **etiqueta HTML** (te dará un `<meta name="google-site-verification" ...>` que pegas en tu `<head>` y subes a GitHub) o mediante un registro **TXT en el DNS** de tu proveedor de dominio.
+3. Una vez verificado, ve a la sección **Sitemaps** en el menú izquierdo y envía `[https://tudominio.com/sitemap.xml](https://tudominio.com/sitemap.xml)`.
